@@ -2360,6 +2360,9 @@ Firebase رفض الحذف: انشر القواعد الجديدة rules23|Fireb
 بانتظار صاحبك… (إلغاء)|Waiting for your friend… (cancel)|Esperando a tu amigo… (cancelar)|En attente de ton ami… (annuler)|等待好友…（取消）|दोस्त का इंतज़ार… (रद्द करें)|Aguardando seu amigo… (cancelar)|Ждём друга… (отмена)
 جوالك ما يشغّل ملفات MKV / AVI. حوّلها لـ MP4 أول|Your phone can't play MKV / AVI files. Convert to MP4 first|Tu móvil no reproduce MKV / AVI. Conviértelo a MP4 primero|Ton téléphone ne lit pas les MKV / AVI. Convertis en MP4 d'abord|你的手机无法播放 MKV / AVI，请先转换为 MP4|आपका फ़ोन MKV / AVI नहीं चलाता। पहले MP4 में बदलें|Seu celular não reproduz MKV / AVI. Converta para MP4 primeiro|Телефон не воспроизводит MKV / AVI. Сначала конвертируйте в MP4
 حوّله لـ MP4 (H.264) وجرّب مرة ثانية|Convert it to MP4 (H.264) and try again|Conviértelo a MP4 (H.264) e inténtalo de nuevo|Convertis-le en MP4 (H.264) et réessaie|转换为 MP4 (H.264) 后再试|इसे MP4 (H.264) में बदलकर फिर आज़माएँ|Converta para MP4 (H.264) e tente de novo|Конвертируйте в MP4 (H.264) и попробуйте снова
+تغريدة|Post|Post|Post|帖子|पोस्ट|Post|Пост
+تغريدة من X / تويتر|A post from X / Twitter|Un post de X / Twitter|Un post de X / Twitter|来自 X / Twitter 的帖子|X / Twitter की पोस्ट|Um post do X / Twitter|Пост из X / Twitter
+تنعرض داخل QASI، والفيديو يتزامن بالعدّ التنازلي|Shows inside QASI; the video syncs with the countdown|Se muestra dentro de QASI; el vídeo se sincroniza con la cuenta atrás|S'affiche dans QASI ; la vidéo se synchronise avec le compte à rebours|在 QASI 内显示；视频用倒计时同步|QASI के अंदर दिखेगा; वीडियो काउंटडाउन से सिंक होगा|Aparece dentro do QASI; o vídeo sincroniza com a contagem regressiva|Показывается внутри QASI; видео синхронизируется обратным отсчётом
 `;
   var D = {}, PRE = {};
   ORDER.forEach(function(l){ D[l] = {}; PRE[l] = []; });
@@ -4666,7 +4669,9 @@ function wLink(to){
       if(!u || !/^https?:$/.test(u.protocol) || !u.hostname.includes('.') || u.href.length > 600){ prev.append(mk('p', 'wlbad', 'هذا مو رابط صحيح')); return; }
       if(u.protocol === 'http:'){ prev.append(mk('p', 'wlbad', 'لازم الرابط يبدأ بـ https')); return; }
       const direct = /\.(mp4|webm|m4v|mov|m3u8)(\?|#|$)/i.test(u.pathname + u.search), host = u.hostname.replace(/^www\./, '');
-      cur = { kind:direct ? 'vid' : 'web', url:u.href, title:host };
+      const tw = !direct && /^(x|twitter|mobile\.twitter|mobile\.x)\.com$/i.test(host) && (u.pathname.match(/\/status(?:es)?\/(\d{5,25})/) || [])[1];
+      cur = tw ? { kind:'web', url:'https://platform.twitter.com/embed/Tweet.html?id=' + tw + '&theme=dark&dnt=true', title:'𝕏 ' + Q.t('تغريدة') } : { kind:direct ? 'vid' : 'web', url:u.href, title:host };
+      if(tw){ const ic = mk('div', 'wlic', '𝕏'), tx = mk('div', 'wltx'), hb = mk('b', '', Q.t('تغريدة من X / تويتر')), sm = mk('span', '', 'تنعرض داخل QASI، والفيديو يتزامن بالعدّ التنازلي'); tx.append(hb, sm); prev.append(ic, tx); go.disabled = false; return; }
       const ic = mk('div', 'wlic', direct ? '🎞' : '🌐'), tx = mk('div', 'wltx'), hb = mk('b', '', host), sm = mk('span', '', direct ? 'رابط فيديو مباشر: يتزامن تلقائي' : 'مزامنة يدوية: كل واحد يفتح الصفحة عنده وتمشون على مؤقت واحد');
       hb.setAttribute('data-noi18n', ''); tx.append(hb, sm); prev.append(ic, tx); go.disabled = false; return;
     }
