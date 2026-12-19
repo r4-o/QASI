@@ -1252,6 +1252,12 @@
   .wlpad .wllocal{margin:0;width:100%;border-radius:14px}
   .wvpl.loc.pick{aspect-ratio:auto;background:rgba(var(--w),.05);border:1px solid var(--edge);box-shadow:none;display:flex;flex-direction:column;align-items:center;gap:8px;padding:20px 14px;text-align:center}
   .wvpl.loc.pick .wwhint{margin:0}
+  .wxbar{width:min(260px,80%);height:8px;border-radius:99px;background:rgba(var(--w),.12);overflow:hidden}
+  .wxbar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--gold2),var(--gold));transition:width .3s}
+  .wxpc{font-size:13px;font-weight:800;font-variant-numeric:tabular-nums}
+  .wvpl.loc.pick .wxown{margin-top:6px;font-size:13px;padding:8px 14px}
+  .wxerr{color:#ff8a80 !important}
+  .wxhost{margin:8px 4px 0;padding:8px 12px;border-radius:12px;background:rgba(var(--w),.06);font-size:13px;text-align:center;font-variant-numeric:tabular-nums}
   .wlocerr{margin:8px 4px 0;color:#ff8a80;font-size:13px;line-height:1.6;text-align:center}
   .wvpl.loc.pick b{font-size:14px;word-break:break-all}
   .wvpl.loc.pick button{width:auto;margin:4px 0 0;padding:10px 18px;border-radius:99px}
@@ -2363,6 +2369,19 @@ Firebase رفض الحذف: انشر القواعد الجديدة rules23|Fireb
 تغريدة|Post|Post|Post|帖子|पोस्ट|Post|Пост
 تغريدة من X / تويتر|A post from X / Twitter|Un post de X / Twitter|Un post de X / Twitter|来自 X / Twitter 的帖子|X / Twitter की पोस्ट|Um post do X / Twitter|Пост из X / Twitter
 تنعرض داخل QASI، والفيديو يتزامن بالعدّ التنازلي|Shows inside QASI; the video syncs with the countdown|Se muestra dentro de QASI; el vídeo se sincroniza con la cuenta atrás|S'affiche dans QASI ; la vidéo se synchronise avec le compte à rebours|在 QASI 内显示；视频用倒计时同步|QASI के अंदर दिखेगा; वीडियो काउंटडाउन से सिंक होगा|Aparece dentro do QASI; o vídeo sincroniza com a contagem regressiva|Показывается внутри QASI; видео синхронизируется обратным отсчётом
+جاري استلام الحلقة من صاحبك…|Receiving the episode from your friend…|Recibiendo el episodio de tu amigo…|Réception de l'épisode de ton ami…|正在接收好友发送的剧集…|दोस्त से एपिसोड आ रहा है…|Recebendo o episódio do seu amigo…|Получаем серию от друга…
+📁 عندي نفس الحلقة على جوالي|📁 I already have this episode|📁 Ya tengo este episodio|📁 J'ai déjà cet épisode|📁 我已经有这一集|📁 मेरे पास यह एपिसोड पहले से है|📁 Já tenho este episódio|📁 У меня уже есть эта серия
+وصلت الحلقة ✓|Episode received ✓|Episodio recibido ✓|Épisode reçu ✓|已收到剧集 ✓|एपिसोड मिल गया ✓|Episódio recebido ✓|Серия получена ✓
+بانتظار صاحبك يقبل عشان أرسل له الحلقة…|Waiting for your friend to accept so I can send the episode…|Esperando a que tu amigo acepte para enviarle el episodio…|En attente que ton ami accepte pour envoyer l'épisode…|等待好友接受后发送剧集…|दोस्त के स्वीकार करने का इंतज़ार, फिर एपिसोड भेजूँगा…|Aguardando seu amigo aceitar para enviar o episódio…|Ждём, пока друг примет, чтобы отправить серию…
+ما قدرت أوصل لجوال صاحبك. جرّبوا على واي فاي|Couldn't connect to your friend's phone. Try on Wi-Fi|No se pudo conectar con el móvil de tu amigo. Probad con Wi-Fi|Connexion au téléphone de ton ami impossible. Essayez en Wi-Fi|无法连接到好友手机，请尝试 Wi-Fi|दोस्त के फ़ोन से नहीं जुड़ सका। Wi-Fi पर आज़माएँ|Não foi possível conectar ao celular do seu amigo. Tentem no Wi-Fi|Не удалось подключиться к телефону друга. Попробуйте по Wi-Fi
+جاري الاتصال بجوال صاحبك…|Connecting to your friend's phone…|Conectando con el móvil de tu amigo…|Connexion au téléphone de ton ami…|正在连接好友手机…|दोस्त के फ़ोन से जुड़ रहा है…|Conectando ao celular do seu amigo…|Подключаемся к телефону друга…
+انقطع الإرسال|Sending was interrupted|Se interrumpió el envío|L'envoi a été interrompu|发送中断|भेजना रुक गया|O envio foi interrompido|Отправка прервана
+جاري إرسال الحلقة لصاحبك|Sending the episode to your friend|Enviando el episodio a tu amigo|Envoi de l'épisode à ton ami|正在把剧集发送给好友|दोस्त को एपिसोड भेजा जा रहा है|Enviando o episódio ao seu amigo|Отправляем серию другу
+وصلت الحلقة لصاحبك|Your friend received the episode|Tu amigo recibió el episodio|Ton ami a reçu l'épisode|好友已收到剧集|दोस्त को एपिसोड मिल गया|Seu amigo recebeu o episódio|Друг получил серию
+ما قدرت أبدأ الإرسال|Couldn't start sending|No se pudo empezar el envío|Impossible de démarrer l'envoi|无法开始发送|भेजना शुरू नहीं हो सका|Não foi possível iniciar o envio|Не удалось начать отправку
+ما قدرت أوصل لجوال صاحبك. جرّبوا على واي فاي، أو اختر الحلقة من ملفاتك|Couldn't connect to your friend's phone. Try on Wi-Fi, or pick the episode from your files|No se pudo conectar. Probad con Wi-Fi o elige el episodio de tus archivos|Connexion impossible. Essayez en Wi-Fi ou choisis l'épisode dans tes fichiers|无法连接。请尝试 Wi-Fi，或从文件中选择这一集|नहीं जुड़ सका। Wi-Fi आज़माएँ या अपनी फ़ाइलों से एपिसोड चुनें|Não foi possível conectar. Tentem no Wi-Fi ou escolha o episódio nos seus arquivos|Не удалось подключиться. Попробуйте Wi-Fi или выберите серию из файлов
+انقطع الإرسال. اطلب من صاحبك يرسل مرة ثانية، أو اختر الحلقة من ملفاتك|Sending was interrupted. Ask your friend to send again, or pick the episode from your files|Se interrumpió. Pide a tu amigo que lo envíe otra vez o elige el episodio de tus archivos|Interrompu. Demande à ton ami de renvoyer, ou choisis l'épisode dans tes fichiers|中断了。请好友重新发送，或从文件中选择|रुक गया। दोस्त से फिर भेजने को कहें या अपनी फ़ाइलों से चुनें|Interrompido. Peça ao seu amigo para reenviar ou escolha nos seus arquivos|Прервано. Попросите друга отправить снова или выберите серию из файлов
+ما قدرت أبدأ الاستلام|Couldn't start receiving|No se pudo empezar a recibir|Impossible de démarrer la réception|无法开始接收|पाना शुरू नहीं हो सका|Não foi possível iniciar o recebimento|Не удалось начать получение
 `;
   var D = {}, PRE = {};
   ORDER.forEach(function(l){ D[l] = {}; PRE[l] = []; });
@@ -4458,7 +4477,7 @@ function wPick(item){
 async function wInvite(to, item){
   if(WS){ toast(Q.t('عندك مشاهدة شغالة')); return; }
   const room = push(R('watch')).key, body = { a:me.uid, b:to, kind:item.kind, title:String(item.title || '').slice(0, 80), t:serverTimestamp() };
-  if(item.kind === 'yt') body.ref = item.ref; else if(item.kind === 'local'){ wLocalFile = item.file; } else { body.url = item.url; if(item.au) body.au = true; }
+  if(item.kind === 'yt') body.ref = item.ref; else if(item.kind === 'local'){ wLocalFile = item.file; if(window.RTCPeerConnection && item.file.size <= 2.5e9){ body.sh = true; body.sz = item.file.size; } } else { body.url = item.url; if(item.au) body.au = true; }
   if(!body.title && item.url){ try{ body.title = new URL(item.url).hostname.replace(/^www\./, '').slice(0, 80); }catch(_){} }
   try{
     await set(R('watch/' + room), body);
@@ -4520,6 +4539,7 @@ async function wOpen(room){
     o.querySelector('.wvtitle').textContent = v.title || '';
     if(!WS.built){ WS.built = true; wBuild(o.querySelector('.wvpl'), v); }
     if(WS.hook) try{ WS.hook(v); }catch(_){}
+    if(WS.sig) try{ WS.sig(v); }catch(_){}
     if(v.st && (!WS.st || v.st.at !== WS.st.at || v.st.by !== WS.st.by)){ WS.st = v.st; if(v.st.by !== me.uid) wApply(v.st, false); }
     wMsgs(o.querySelector('.wvchat'), v.m || {});
   }, () => { if(WS && WS.room === room){ wClose(false); toast(Q.t('انتهت المشاهدة')); } });
@@ -4599,7 +4619,23 @@ function wBuild(pl, v){
       m.addEventListener('loadedmetadata', () => { if(WS && WS.st) wApply(WS.st, false); }, { once:true });
       wP = { cur:() => m.currentTime || 0, playing:() => !m.paused && !m.ended, play:() => { const r = m.play(); if(r && r.catch) r.catch(() => wNeedTap()); }, pause:() => m.pause(), seek:t => { try{ m.currentTime = Math.max(0, t); }catch(_){} }, kill:() => { try{ m.pause(); m.removeAttribute('src'); m.load(); URL.revokeObjectURL(url); }catch(_){} } };
     };
-    if(wLocalFile){ const f = wLocalFile; wLocalFile = null; mount(f); }
+    if(wLocalFile){ const f = wLocalFile; wLocalFile = null; mount(f); if(v.sh) wShareHost(f, pl); }
+    else if(v.sh && window.RTCPeerConnection){
+      pl.classList.add('pick');
+      const nm = mk('b', '', v.title || ''), st = mk('p', 'wwhint', 'جاري استلام الحلقة من صاحبك…'), bar = mk('div', 'wxbar'), fill = mk('i'), pc = mk('span', 'wxpc', '0%'), own = mk('button', 'ghost wxown', '📁 عندي نفس الحلقة على جوالي');
+      nm.setAttribute('data-noi18n', ''); pc.setAttribute('data-noi18n', ''); bar.append(fill); own.type = 'button';
+      const inp = mk('input'); inp.type = 'file'; inp.accept = 'video/*'; inp.hidden = true;
+      let done = false;
+      own.onclick = () => inp.click();
+      inp.onchange = () => { const f = inp.files[0]; if(!f) return; done = true; try{ WS && WS.pcClose && WS.pcClose(); }catch(_){} mount(f); };
+      pl.append(inp, mk('div', 'wlic', '📥'), nm, st, bar, pc, own);
+      wShareGuest(v, {
+        prog:(f, sp) => { if(done) return; fill.style.width = (f * 100).toFixed(1) + '%'; pc.textContent = Math.floor(f * 100) + '%' + (sp ? '  ·  ' + sp : ''); st.textContent = Q.t('جاري استلام الحلقة من صاحبك…'); },
+        state:t => { if(!done) st.textContent = Q.t(t); },
+        fail:t => { if(done) return; st.textContent = Q.t(t); st.classList.add('wxerr'); bar.style.display = 'none'; pc.textContent = ''; },
+        file:f => { if(done) return; done = true; mount(f); toast(Q.t('وصلت الحلقة ✓')); }
+      });
+    }
     else {
       pl.classList.add('pick');
       const inp = mk('input'); inp.type = 'file'; inp.accept = 'video/*'; inp.hidden = true;
@@ -4622,6 +4658,105 @@ function wBuild(pl, v){
     m.addEventListener('loadedmetadata', () => { if(WS && WS.st) wApply(WS.st, false); }, { once:true });
     wP = { cur:() => m.currentTime || 0, playing:() => !m.paused && !m.ended, play:() => { const r = m.play(); if(r && r.catch) r.catch(() => wNeedTap()); }, pause:() => m.pause(), seek:t => { try{ m.currentTime = Math.max(0, t); }catch(_){} }, kill:() => { try{ if(m._hls) m._hls.destroy(); m.pause(); m.removeAttribute('src'); m.load(); }catch(_){} } };
   }
+}
+/* ---------- إرسال الحلقة مباشرة بين الجوالين (WebRTC) ---------- */
+const WICE = { iceServers:[
+  { urls:['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302'] },
+  { urls:'stun:global.stun.twilio.com:3478' },
+  { urls:['turn:openrelay.metered.ca:80', 'turn:openrelay.metered.ca:443', 'turn:openrelay.metered.ca:443?transport=tcp'], username:'openrelayproject', credential:'openrelayproject' }
+] };
+const fmtMB = b => (b / 1048576).toFixed(b > 104857600 ? 0 : 1) + ' MB';
+function wIceQ(pc){
+  const q = [], seen = {};
+  return {
+    add:(k, c) => { if(seen[k]) return; seen[k] = 1; let o; try{ o = JSON.parse(c); }catch(_){ return; } if(pc.remoteDescription) pc.addIceCandidate(o).catch(() => {}); else q.push(o); },
+    flush:() => { q.splice(0).forEach(o => pc.addIceCandidate(o).catch(() => {})); }
+  };
+}
+function wShareHost(f, pl){
+  const room = WS.room, sig = 'watch/' + room + '/sig/';
+  const bn = mk('div', 'wxhost'); bn.setAttribute('data-noi18n', ''); pl.after(bn);
+  const say = t => { bn.textContent = t; };
+  say('📤 ' + Q.t('بانتظار صاحبك يقبل عشان أرسل له الحلقة…'));
+  let pc = null, dc = null, iq = null, sent = false, to = 0;
+  const close = () => { clearTimeout(to); try{ dc && dc.close(); }catch(_){} try{ pc && pc.close(); }catch(_){} };
+  WS.pcClose = close;
+  const start = async () => {
+    pc = new RTCPeerConnection(WICE); iq = wIceQ(pc);
+    dc = pc.createDataChannel('f', { ordered:true }); dc.binaryType = 'arraybuffer';
+    pc.onicecandidate = e => { if(e.candidate) push(R(sig + 'ca'), JSON.stringify(e.candidate)).catch(() => {}); };
+    pc.onconnectionstatechange = () => { if(pc.connectionState === 'failed' && !sent) say('⚠️ ' + Q.t('ما قدرت أوصل لجوال صاحبك. جرّبوا على واي فاي')); };
+    dc.onopen = () => { clearTimeout(to); pump(); };
+    const off = await pc.createOffer(); await pc.setLocalDescription(off);
+    await set(R(sig + 'o'), JSON.stringify(pc.localDescription));
+    say('📤 ' + Q.t('جاري الاتصال بجوال صاحبك…'));
+    to = setTimeout(() => { if(!dc || dc.readyState !== 'open') say('⚠️ ' + Q.t('ما قدرت أوصل لجوال صاحبك. جرّبوا على واي فاي')); }, 30000);
+  };
+  const pump = async () => {
+    let mx = 16384; try{ const m = pc.sctp && pc.sctp.maxMessageSize; if(m && m >= 65536) mx = 65536; else if(m && m > 0) mx = Math.min(m, 16384); }catch(_){}
+    dc.send(JSON.stringify({ h:1, sz:f.size, type:f.type || 'video/mp4', n:f.name }));
+    dc.bufferedAmountLowThreshold = 1 << 20;
+    let off = 0, t0 = Date.now();
+    while(off < f.size){
+      if(!dc || dc.readyState !== 'open'){ say('⚠️ ' + Q.t('انقطع الإرسال')); return; }
+      const big = await f.slice(off, Math.min(f.size, off + 1048576)).arrayBuffer();
+      for(let i = 0; i < big.byteLength; i += mx){
+        if(dc.bufferedAmount > 8 << 20) await new Promise(r => { dc.onbufferedamountlow = () => { dc.onbufferedamountlow = null; r(); }; });
+        if(dc.readyState !== 'open'){ say('⚠️ ' + Q.t('انقطع الإرسال')); return; }
+        dc.send(big.slice(i, i + mx));
+      }
+      off += big.byteLength;
+      const sec = (Date.now() - t0) / 1000, sp = sec > 1 ? fmtMB(off / sec) + '/s' : '';
+      say('📤 ' + Q.t('جاري إرسال الحلقة لصاحبك') + ' ' + Math.floor(off / f.size * 100) + '%' + (sp ? '  ·  ' + sp : ''));
+    }
+    dc.send(JSON.stringify({ end:1 })); sent = true;
+    say('✓ ' + Q.t('وصلت الحلقة لصاحبك')); setTimeout(() => bn.remove(), 4000);
+  };
+  WS.sig = v => {
+    if(!v.ok || sent) return;
+    if(!pc){ start().catch(() => say('⚠️ ' + Q.t('ما قدرت أبدأ الإرسال'))); return; }
+    const s = v.sig || {};
+    if(s.an && pc.signalingState === 'have-local-offer'){ let a; try{ a = JSON.parse(s.an); }catch(_){} if(a) pc.setRemoteDescription(a).then(() => iq.flush()).catch(() => {}); }
+    Object.entries(s.cb || {}).forEach(([k, c]) => iq.add(k, c));
+  };
+}
+function wShareGuest(v0, ui){
+  const room = WS.room, sig = 'watch/' + room + '/sig/';
+  let pc = null, iq = null, hdr = null, chunks = [], got = 0, t0 = 0, fin = false, to = 0;
+  const close = () => { clearTimeout(to); try{ pc && pc.close(); }catch(_){} chunks = []; };
+  WS.pcClose = close;
+  to = setTimeout(() => { if(!hdr) ui.fail('ما قدرت أوصل لجوال صاحبك. جرّبوا على واي فاي، أو اختر الحلقة من ملفاتك'); }, 45000);
+  const setup = dc => {
+    dc.binaryType = 'arraybuffer';
+    dc.onmessage = e => {
+      if(typeof e.data === 'string'){
+        let m; try{ m = JSON.parse(e.data); }catch(_){ return; }
+        if(m.h){ hdr = m; t0 = Date.now(); clearTimeout(to); ui.prog(0, ''); }
+        if(m.end && hdr){ fin = true; const f = new File(chunks, hdr.n || 'video.mp4', { type:hdr.type || 'video/mp4' }); chunks = []; ui.file(f); setTimeout(close, 1500); }
+        return;
+      }
+      chunks.push(e.data); got += e.data.byteLength;
+      if(hdr && (chunks.length & 31) === 0){ const sec = (Date.now() - t0) / 1000; ui.prog(Math.min(1, got / hdr.sz), sec > 1 ? fmtMB(got / sec) + '/s' : ''); }
+    };
+    dc.onclose = () => { if(!fin) ui.fail('انقطع الإرسال. اطلب من صاحبك يرسل مرة ثانية، أو اختر الحلقة من ملفاتك'); };
+  };
+  WS.sig = async v => {
+    const s = v.sig || {};
+    if(s.o && !pc){
+      let o; try{ o = JSON.parse(s.o); }catch(_){ return; }
+      pc = new RTCPeerConnection(WICE); iq = wIceQ(pc);
+      pc.ondatachannel = e => setup(e.channel);
+      pc.onicecandidate = e => { if(e.candidate) push(R(sig + 'cb'), JSON.stringify(e.candidate)).catch(() => {}); };
+      pc.onconnectionstatechange = () => { if(pc.connectionState === 'failed' && !fin) ui.fail('ما قدرت أوصل لجوال صاحبك. جرّبوا على واي فاي، أو اختر الحلقة من ملفاتك'); };
+      ui.state('جاري الاتصال بجوال صاحبك…');
+      try{
+        await pc.setRemoteDescription(o); iq.flush();
+        const an = await pc.createAnswer(); await pc.setLocalDescription(an);
+        await set(R(sig + 'an'), JSON.stringify(pc.localDescription));
+      }catch(_){ ui.fail('ما قدرت أبدأ الاستلام'); }
+    }
+    if(pc) Object.entries(s.ca || {}).forEach(([k, c]) => iq.add(k, c));
+  };
 }
 function wNeedTap(){ const t = document.querySelector('#wv .wvtap'); if(t) t.classList.add('on'); }
 function wPush(){
@@ -4647,6 +4782,7 @@ function wEnd(){
 }
 function wClose(silent){
   try{ wOff && wOff(); }catch(_){} wOff = null; clearTimeout(wTapT);
+  try{ WS && WS.pcClose && WS.pcClose(); }catch(_){}
   try{ wP && wP.kill(); }catch(_){} wP = null; wLast = null; WS = null;
   const o = $('wv'); if(o) o.remove();
 }
@@ -4688,7 +4824,7 @@ function wLink(to){
     let nice = f.name; try{ nice = decodeURIComponent(f.name); }catch(_){}
     if(!document.createElement('video').canPlayType(f.type || (/\.mkv$/i.test(f.name) ? 'video/x-matroska' : 'video/mp4')) && /\.(mkv|avi|wmv|flv)$/i.test(f.name)){ prev.append(mk('p', 'wlbad', 'جوالك ما يشغّل ملفات MKV / AVI. حوّلها لـ MP4 أول')); return; }
     cur = { kind:'local', title:nice.slice(0, 80), file:f };
-    const ic = mk('div', 'wlic', '🎞'), tx = mk('div', 'wltx'), hb = mk('b', '', nice), sm = mk('span', '', 'ملف من جوالك: صاحبك يختار نفس الحلقة من جواله، ويتزامن تلقائي');
+    const ic = mk('div', 'wlic', '🎞'), tx = mk('div', 'wltx'), hb = mk('b', '', nice), sm = mk('span', '', 'ملف من جوالك: ينرسل لصاحبك مباشرة (' + fmtMB(f.size) + ')، ويتزامن تلقائي');
     hb.setAttribute('data-noi18n', ''); tx.append(hb, sm); prev.append(ic, tx); go.disabled = false;
   };
   paste.onclick = async () => { try{ inp.value = await navigator.clipboard.readText(); check(); }catch(_){ toast(Q.t('الصق الرابط بإيدك')); inp.focus(); } };
