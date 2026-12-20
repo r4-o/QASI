@@ -967,6 +967,42 @@
   .gbtn svg{width:21px;height:21px;flex:none}
   .lnkbtn{background:none !important;box-shadow:none !important;border:0 !important;color:var(--text);font-weight:500;margin-top:16px;font-size:15px;opacity:.85}
   #s-auth input{padding:17px 18px}
+  /* ---------- شاشة التحقق من البريد ---------- */
+  #s-verify{position:relative}
+  .venv{width:132px;margin:6px auto 14px;filter:drop-shadow(0 16px 30px rgba(var(--ac),.28))}
+  .venv svg{display:block;width:100%;height:auto}
+  .venv.fly{animation:vFly .9s cubic-bezier(.2,.9,.25,1.15) both, vBob 3.2s ease-in-out .9s infinite}
+  .venv .vflap{transform-origin:60px 12px;transform-box:view-box;animation:vFlap .5s ease .55s both}
+  #s-verify.vfail .venv{animation:vShake .5s ease both}
+  .vttl{transition:color .3s}.vttl.bad{color:#ff8a80}
+  .vttl.vin,.vsub.vin{animation:vTxt .4s cubic-bezier(.2,.9,.25,1) both}
+  .vstage{position:relative;height:0;overflow:hidden;transition:height .45s cubic-bezier(.2,.9,.25,1),margin .45s;margin:0 auto}
+  #s-verify.vchk .vstage{height:136px;margin:4px auto 10px}
+  .vblobs{position:absolute;left:50%;top:50%;width:0;height:0;animation:vOrbit 1.6s linear infinite}
+  .vblobs i{position:absolute;width:20px;height:30px;margin:-15px 0 0 -10px;border-radius:50%;background:linear-gradient(160deg,var(--gold2),var(--gold) 55%,var(--deep));opacity:0;
+    transform:rotate(calc(var(--n) * 45deg)) translateY(-44px) scale(.4);transition:transform .55s cubic-bezier(.6,0,.2,1),opacity .3s}
+  .vblobs i:nth-child(1){--n:0}.vblobs i:nth-child(2){--n:1}.vblobs i:nth-child(3){--n:2}.vblobs i:nth-child(4){--n:3}
+  .vblobs i:nth-child(5){--n:4}.vblobs i:nth-child(6){--n:5}.vblobs i:nth-child(7){--n:6}.vblobs i:nth-child(8){--n:7}
+  #s-verify.vchk .vblobs i{opacity:1;transform:rotate(calc(var(--n) * 45deg)) translateY(-44px) scale(1);animation:vPulse .8s ease-in-out infinite alternate;animation-delay:calc(var(--n) * -.1s)}
+  #s-verify.vok .vblobs{animation-play-state:paused}
+  #s-verify.vok .vblobs i{animation:none;transform:rotate(calc(var(--n) * 45deg)) translateY(-16px) scale(1.25);transition-duration:.45s}
+  .vbadge{position:absolute;left:50%;top:50%;width:78px;height:78px;margin:-39px 0 0 -39px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--gold2),var(--gold) 60%,var(--deep));
+    box-shadow:0 12px 34px rgba(var(--ac),.45);transform:scale(0);opacity:0}
+  #s-verify.vok .vbadge{animation:vBadge .6s cubic-bezier(.2,.9,.25,1.3) .4s both}
+  .vbadge svg{width:100%;height:100%;fill:none;stroke:var(--btn);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+  .vbadge path{stroke-dasharray:40;stroke-dashoffset:40}
+  #s-verify.vok .vbadge path{animation:qsDraw .45s ease .85s forwards}
+  #s-verify.vok .vblobs i{opacity:0;transition:transform .45s cubic-bezier(.6,0,.2,1),opacity .25s ease .4s}
+  #s-verify.vchk #vCheck,#s-verify.vchk #vResend{filter:grayscale(.7) brightness(.65);pointer-events:none;transition:filter .3s}
+  #vResend:disabled{opacity:.55}
+  @keyframes vFly{from{opacity:0;transform:translate(-60px,-120px) rotate(-28deg) scale(.5)}60%{opacity:1}to{opacity:1;transform:none}}
+  @keyframes vFlap{from{transform:scaleY(-1)}to{transform:none}}
+  @keyframes vBob{50%{transform:translateY(-6px) rotate(-1.5deg)}}
+  @keyframes vShake{20%{transform:translateX(-10px) rotate(-4deg)}40%{transform:translateX(9px) rotate(3deg)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
+  @keyframes vTxt{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @keyframes vOrbit{to{transform:rotate(360deg)}}
+  @keyframes vPulse{to{filter:brightness(1.25)}}
+  @keyframes vBadge{0%{transform:scale(0) rotate(-40deg);opacity:0}60%{transform:scale(1.15) rotate(8deg);opacity:1}100%{transform:scale(1) rotate(0);opacity:1}}
   /* ---------- شاشة البداية ---------- */
   #qsplash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;overflow:hidden;background:linear-gradient(160deg,var(--gold2),var(--gold) 45%,var(--deep));transition:opacity .45s ease}
   #qsplash.out{opacity:0;pointer-events:none}
@@ -1403,43 +1439,6 @@ apply();})();</script>
       <p class="note">بالمتابعة توافق على <a href="terms.html" target="_blank" rel="noopener">الشروط</a> و<a href="privacy.html" target="_blank" rel="noopener">الخصوصية</a>.</p>
       <p class="note">إذا فتحت الرابط من داخل تطبيق (إنستغرام، سناب…) افتحه في Safari أو Chrome.</p>
     </div>
-    <figure class="idiom">
-      <svg class="idsvg" viewBox="0 0 290 200" role="img" aria-label="شخصية لطيفة تبكي جنب كاسة حليب مسكوب">
-        <defs>
-          <radialGradient id="idBody" cx="36%" cy="28%" r="85%"><stop offset="0" style="stop-color:var(--idc1)"/><stop offset=".55" style="stop-color:var(--idc2)"/><stop offset="1" style="stop-color:var(--idc3)"/></radialGradient>
-          <linearGradient id="idMilk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e6f0f7"/></linearGradient>
-        </defs>
-        <ellipse cx="150" cy="186" rx="130" ry="7" fill="#000" opacity=".12"/>
-        <path d="M168 168c-6-14 14-22 34-20 12-8 34-8 44 2 16 0 30 8 24 18-6 10-30 16-56 14-24-1-42-4-46-14z" fill="url(#idMilk)" stroke="#a9c3d6" stroke-width="3.5" stroke-linejoin="round"/>
-        <path d="M190 166q12-5 26 0M232 172q10 3 20-1" fill="none" stroke="#d3e3ef" stroke-width="3" stroke-linecap="round"/>
-        <g fill="#fff" stroke="#a9c3d6" stroke-width="2.4"><circle cx="178" cy="142" r="4"/><circle cx="166" cy="154" r="2.6"/><circle cx="276" cy="150" r="3"/></g>
-        <g stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-          <g transform="translate(236 150) rotate(-104)"><path d="M-17 -34h34l-5 58a6 6 0 0 1-6 5h-12a6 6 0 0 1-6-5z" fill="#eaf6ff"/><path d="M-12 0h24l-2 22h-20z" fill="url(#idMilk)" stroke="#a9c3d6" stroke-width="2.2"/><path d="M-10 -26v16" stroke="#fff" stroke-width="3.2"/></g>
-          <path d="M46 176c-4 8 6 10 16 10s16-2 12-10z" style="fill:var(--idfoot)"/><path d="M96 176c-4 8 6 10 16 10s16-2 12-10z" style="fill:var(--idfoot)"/>
-          <path d="M34 150C20 90 46 40 90 40c46 0 72 52 56 110-2 22-26 28-56 28s-52-6-56-28z" fill="url(#idBody)"/>
-          <path d="M88 40q-2-14 8-22q14 0 14 14q-10 10-22 8z" style="fill:var(--idleaf)" stroke-width="3.6"/>
-          <path d="M92 38q4-8 12-12" fill="none" style="stroke:var(--idleafhi)" stroke-width="2.4"/>
-        </g>
-        <ellipse cx="62" cy="62" rx="14" ry="8" fill="#fff" opacity=".55" transform="rotate(-30 62 62)"/>
-        <ellipse cx="56" cy="112" rx="10" ry="6" fill="#ff8fa3" opacity=".55"/><ellipse cx="124" cy="112" rx="10" ry="6" fill="#ff8fa3" opacity=".55"/>
-        <g stroke="currentColor" stroke-linecap="round" fill="none"><path d="M56 78l16-6M108 72l16 6" stroke-width="4"/><path d="M80 118q10-8 20 0" stroke-width="3.6"/></g>
-        <g fill="#1d1d1f"><ellipse cx="66" cy="94" rx="9.5" ry="12"/><ellipse cx="114" cy="94" rx="9.5" ry="12"/></g>
-        <g fill="#fff"><circle cx="69.5" cy="89" r="4"/><circle cx="117.5" cy="89" r="4"/><circle cx="63" cy="100" r="2"/><circle cx="111" cy="100" r="2"/></g>
-        <path d="M56 102q10 10 20 0M104 102q10 10 20 0" fill="none" stroke="#5db4f2" stroke-width="3.5" stroke-linecap="round"/>
-        <path d="M58 106q-8 16-4 36M122 106q8 16 4 36" fill="none" stroke="#5db4f2" stroke-width="6" stroke-linecap="round"/>
-        <path d="M57 113q-4 11-3 20M123 113q4 11 3 20" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".85"/>
-        <g stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="34" cy="132" rx="9" ry="13" style="fill:var(--idarm)" transform="rotate(18 34 132)"/><ellipse cx="148" cy="132" rx="9" ry="13" style="fill:var(--idarm)" transform="rotate(-18 148 132)"/></g>
-        <g fill="#5db4f2"><path class="tear" d="M40 96q-5 9 0 12q5-3 0-12z"/><path class="tear t2" d="M142 92q-5 9 0 12q5-3 0-12z"/><path class="tear t3" d="M56 150q-5 9 0 12q5-3 0-12z"/></g>
-        <g fill="#ffd54a"><path d="M214 108l2.6 6.4 6.4 2.6-6.4 2.6-2.6 6.4-2.6-6.4-6.4-2.6 6.4-2.6z"/><path d="M256 122l1.6 3.8 3.8 1.6-3.8 1.6-1.6 3.8-1.6-3.8-3.8-1.6 3.8-1.6z" opacity=".8"/></g>
-      </svg>
-      <figcaption>
-        <b class="en" data-noi18n>Cry over spilled milk</b>
-        <p class="bad" data-noi18n>✗ البكاء على الحليب المسكوب</p>
-        <p class="good" data-noi18n>✓ لا تبكِ على شيءٍ قد مضى</p>
-        <p class="ex en" data-noi18n>It’s sad, but don’t cry over spilled milk.</p>
-        <p class="ex" data-noi18n>إنه أمر محزن، لكن لا فائدة من البكاء على ما فات.</p>
-      </figcaption>
-    </figure>
   </section>
 
   <!-- تسجيل الدخول / إنشاء حساب بالإيميل -->
@@ -1468,9 +1467,18 @@ apply();})();</script>
   </section>
 
   <section id="s-verify" class="screen hidden">
-    <div class="door sm"><span>✉</span></div>
-    <h2 class="st-title">فعّل بريدك</h2>
-    <p class="sub">أرسلنا رابط التفعيل إلى<br><b id="vMail" dir="ltr"></b><br>افتحه ثم ارجع واضغط الزر.</p>
+    <div class="venv" id="vEnv" aria-hidden="true"><svg viewBox="0 0 120 86">
+      <defs><linearGradient id="veG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--gold2)"/><stop offset="1" style="stop-color:var(--gold)"/></linearGradient>
+      <linearGradient id="veG2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--gold)"/><stop offset="1" style="stop-color:var(--deep)"/></linearGradient></defs>
+      <rect x="4" y="6" width="112" height="76" rx="12" fill="url(#veG2)"/>
+      <path d="M8 76 50 44q10-7 20 0l42 32z" fill="url(#veG)" opacity=".9"/>
+      <path class="vflap" d="M8 12 52 46q8 6 16 0l44-34z" fill="url(#veG)"/>
+      <circle cx="60" cy="46" r="13" style="fill:var(--btn)"/>
+      <g fill="none" style="stroke:var(--gold2)" stroke-width="2.6" stroke-linecap="round"><circle cx="60" cy="46" r="7.4"/><path d="M54 49c2.6-.9 3.9-3.9 6.1-4.8s3.9.4 5.7-.9"/><path d="M64.5 50.5l3.5 3.5"/></g>
+    </svg></div>
+    <h2 class="st-title vttl" id="vTitle">تحقّق من بريدك</h2>
+    <p class="sub vsub" id="vSub">أرسلنا رابط التفعيل إلى<br><b id="vMail" dir="ltr"></b><br>افتحه ثم ارجع واضغط الزر.</p>
+    <div class="vstage" id="vStage" aria-hidden="true"><div class="vblobs"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="vbadge"><svg viewBox="0 0 52 52"><path d="M15 27l8 8 15-17"/></svg></div></div>
     <button id="vCheck">تم التفعيل ✓</button>
     <button id="vResend" class="ghost">إعادة إرسال الرابط</button>
     <p class="small" id="vMsg"></p>
@@ -2470,6 +2478,14 @@ Firebase رفض الحذف: انشر القواعد الجديدة rules23|Fireb
 عندك حساب؟|Already have an account?|¿Ya tienes cuenta?|Déjà un compte ?|已有账户？|पहले से खाता है?|Já tem conta?|Уже есть аккаунт?
 أنشئ حساب|Sign up|Regístrate|Inscris-toi|注册|साइन अप|Cadastre-se|Зарегистрироваться
 سجّل دخول|Log in|Inicia sesión|Connexion|登录|लॉग इन|Entrar|Войти
+تحقّق من بريدك|Check your email|Revisa tu correo|Vérifie tes e-mails|查看你的邮箱|अपना ईमेल देखें|Verifique seu e-mail|Проверьте почту
+جاري التحقق…|Checking…|Comprobando…|Vérification…|正在验证…|जाँच हो रही है…|Verificando…|Проверяем…
+لحظة نشيّك على بريدك|One moment, checking your email|Un momento, revisando tu correo|Un instant, on vérifie ton e-mail|稍等，正在检查你的邮箱|एक पल, आपका ईमेल जाँच रहे हैं|Um momento, verificando seu e-mail|Секунду, проверяем почту
+تم التحقق ✓|You're verified ✓|Verificado ✓|Vérifié ✓|验证成功 ✓|सत्यापित ✓|Verificado ✓|Подтверждено ✓
+بريدك مفعّل، أهلاً فيك|Your email is confirmed, welcome|Tu correo está confirmado, bienvenido|Ton e-mail est confirmé, bienvenue|邮箱已确认，欢迎|आपका ईमेल पक्का हो गया, स्वागत है|Seu e-mail foi confirmado, bem-vindo|Почта подтверждена, добро пожаловать
+لسّا ما تفعّل|Not verified yet|Aún no verificado|Pas encore vérifié|尚未验证|अभी सत्यापित नहीं|Ainda não verificado|Ещё не подтверждено
+افتح الرابط اللي وصلك في بريدك، وارجع اضغط الزر|Open the link in your email, then come back and tap the button|Abre el enlace de tu correo y vuelve a pulsar el botón|Ouvre le lien reçu par e-mail, puis reviens appuyer sur le bouton|打开邮件中的链接，然后回来点按钮|ईमेल में आया लिंक खोलें, फिर लौटकर बटन दबाएँ|Abra o link do seu e-mail e volte para tocar no botão|Откройте ссылку из письма и вернитесь нажать кнопку
+إعادة الإرسال بعد|Resend in|Reenviar en|Renvoyer dans|重新发送倒计时|फिर भेजें|Reenviar em|Повторно через
 `;
   var D = {}, PRE = {};
   ORDER.forEach(function(l){ D[l] = {}; PRE[l] = []; });
@@ -2963,15 +2979,47 @@ $('forgotBtn').onclick = async () => {
   try{ await sendPasswordResetEmail(auth, em); er.textContent = 'أرسلنا رابط تعيين كلمة المرور لبريدك'; er.classList.add('ok'); }
   catch(e){ er.textContent = authMsg(e); }
 };
-function showVerify(user){ $('vMail').textContent = user.email || ''; $('vMsg').textContent = ''; show('s-verify'); }
-$('vCheck').onclick = async () => {
-  const u = auth.currentUser, m = $('vMsg'); if(!u) return; m.classList.remove('ok');
-  try{ await u.reload(); if(u.emailVerified){ await u.getIdToken(true); route(u); } else m.textContent = 'لسّا ما تفعّل، افتح الرابط في بريدك'; }
-  catch(e){ m.textContent = authMsg(e); }
+function showVerify(user){
+  const sec = $('s-verify'); sec.classList.remove('vchk', 'vfail', 'vok'); $('vTitle').classList.remove('bad');
+  $('vTitle').textContent = Q.t('تحقّق من بريدك'); $('vSub').innerHTML = ''; $('vSub').append(Q.t('أرسلنا رابط التفعيل إلى'), mk('br'), Object.assign(mk('b', '', user.email || ''), { id:'vMail', dir:'ltr' }), mk('br'), Q.t('افتحه ثم ارجع واضغط الزر.'));
+  $('vMsg').textContent = ''; show('s-verify');
+  const e = $('vEnv'); e.classList.remove('fly'); void e.offsetWidth; e.classList.add('fly');
+  clearInterval(vPoll); vPoll = setInterval(() => { if(curScreen !== 's-verify'){ clearInterval(vPoll); return; } if(!document.hidden) vVerify(true); }, 4000);
+}
+let vBusy = false, vPoll = 0;
+const vSet = (t, sub, cls) => {
+  const T = $('vTitle'), S = $('vSub');
+  T.classList.remove('vin'); S.classList.remove('vin'); void T.offsetWidth;
+  T.textContent = Q.t(t); if(sub !== null){ S.textContent = Q.t(sub); }
+  T.classList.toggle('bad', cls === 'bad'); T.classList.add('vin'); S.classList.add('vin');
 };
+async function vVerify(silent){
+  const u = auth.currentUser, m = $('vMsg'), sec = $('s-verify'); if(!u || vBusy) return; vBusy = true; m.classList.remove('ok');
+  if(!silent){ m.textContent = ''; sec.classList.remove('vfail', 'vok'); sec.classList.add('vchk'); vSet('جاري التحقق…', 'لحظة نشيّك على بريدك', ''); }
+  const t0 = Date.now();
+  try{
+    await u.reload();
+    if(!silent){ const w = 1600 - (Date.now() - t0); if(w > 0) await new Promise(r => setTimeout(r, w)); }
+    if(u.emailVerified){
+      clearInterval(vPoll); sec.classList.remove('vchk', 'vfail'); sec.classList.add('vchk'); void sec.offsetWidth; sec.classList.add('vok');
+      vSet('تم التحقق ✓', 'بريدك مفعّل، أهلاً فيك', '');
+      try{ if(navigator.vibrate) navigator.vibrate([30, 40, 60]); }catch(_){}
+      await u.getIdToken(true); setTimeout(() => { sec.classList.remove('vchk', 'vok'); vBusy = false; route(u); }, 1900); return;
+    }
+    if(!silent){
+      sec.classList.remove('vchk'); sec.classList.add('vfail'); vSet('لسّا ما تفعّل', 'افتح الرابط اللي وصلك في بريدك، وارجع اضغط الزر', 'bad');
+      try{ if(navigator.vibrate) navigator.vibrate([60, 40, 60]); }catch(_){}
+      setTimeout(() => sec.classList.remove('vfail'), 700);
+    }
+  }catch(e){ if(!silent){ sec.classList.remove('vchk'); m.textContent = authMsg(e); vSet('تحقّق من بريدك', null, ''); } }
+  vBusy = false;
+}
+$('vCheck').onclick = () => vVerify(false);
 $('vResend').onclick = async () => {
   const u = auth.currentUser, m = $('vMsg'); if(!u) return;
-  try{ await sendEmailVerification(u); m.textContent = 'أرسلنا الرابط من جديد ✓'; m.classList.add('ok'); }
+  const b = $('vResend'); if(b.disabled) return;
+  try{ await sendEmailVerification(u); m.textContent = 'أرسلنا الرابط من جديد ✓'; m.classList.add('ok');
+    let n = 30; b.disabled = true; const lbl = Q.t('إعادة إرسال الرابط'); const tk = () => { if(n <= 0){ b.disabled = false; b.textContent = lbl; return; } b.textContent = Q.t('إعادة الإرسال بعد') + ' ' + n-- + 's'; setTimeout(tk, 1000); }; tk(); }
   catch(e){ m.textContent = e.code === 'auth/too-many-requests' ? 'استنى شوي قبل الإرسال مرة تانية' : authMsg(e); m.classList.remove('ok'); }
 };
 ['regOut','banOut','outBtn','vOut'].forEach(id => $(id).onclick = () => signOut(auth));
