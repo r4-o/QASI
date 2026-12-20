@@ -967,6 +967,70 @@
   .gbtn svg{width:21px;height:21px;flex:none}
   .lnkbtn{background:none !important;box-shadow:none !important;border:0 !important;color:var(--text);font-weight:500;margin-top:16px;font-size:15px;opacity:.85}
   #s-auth input{padding:17px 18px}
+  /* ---------- شاشة البداية ---------- */
+  #qsplash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;overflow:hidden;background:linear-gradient(160deg,var(--gold2),var(--gold) 45%,var(--deep));transition:opacity .45s ease}
+  #qsplash.out{opacity:0;pointer-events:none}
+  #qsplash{animation:qsAuto .45s ease 5s forwards}
+  @keyframes qsAuto{to{opacity:0;visibility:hidden;pointer-events:none}}
+  #qsplash .qsin{position:relative;z-index:2;display:flex;align-items:center;gap:12px;color:var(--btn);animation:qsLift .6s cubic-bezier(.6,0,.2,1) 1.55s both}
+  #qsplash .qmk{width:58px;height:58px;animation:qsSpin .9s cubic-bezier(.2,.8,.2,1) both}
+  .qmk{fill:none;stroke:currentColor;stroke-width:4.2;stroke-linecap:round;stroke-linejoin:round}
+  #qsplash .qmk .qr{stroke-dasharray:107;stroke-dashoffset:107;animation:qsDraw .7s ease-out .1s forwards}
+  #qsplash .qmk .qs{stroke-dasharray:40;stroke-dashoffset:40;animation:qsDraw .45s ease-out .55s forwards}
+  #qsplash .qmk .qt{stroke-dasharray:12;stroke-dashoffset:12;animation:qsDraw .25s ease-out .8s forwards}
+  #qsplash .qsn{font-family:'Montserrat','Tajawal',sans-serif;font-weight:800;font-size:34px;letter-spacing:.22em;overflow:hidden;white-space:nowrap;max-width:0;animation:qsName .55s cubic-bezier(.2,.8,.2,1) .75s forwards}
+  #qsplash .qsw i{position:absolute;width:240vmax;height:240vmax;border-radius:50%;left:50%;top:50%;margin:-120vmax 0 0 -120vmax;transform:translate(150vmax,175vmax) rotate(-25deg);animation:qsWave 1.05s cubic-bezier(.65,0,.25,1) both}
+  #qsplash .qsw i:nth-child(1){background:rgba(var(--btnc),.28);animation-delay:1.05s}
+  #qsplash .qsw i:nth-child(2){background:rgba(var(--btnc),.55);animation-delay:1.17s}
+  #qsplash .qsw i:nth-child(3){background:linear-gradient(200deg,rgba(var(--ac),.5),var(--bg) 40%);animation-delay:1.29s}
+  #qsplash .qsw i:nth-child(4){background:var(--bg);animation-delay:1.41s}
+  #qsplash .qsin{transition:color .3s}
+  #qsplash .qsin{animation:qsLift .6s cubic-bezier(.6,0,.2,1) 1.55s both, qsTint .3s ease 1.6s forwards}
+  #qsplash.rm *{animation-duration:.01s !important;animation-delay:0s !important}
+  @keyframes qsDraw{to{stroke-dashoffset:0}}
+  @keyframes qsSpin{from{transform:rotate(-200deg) scale(.4);opacity:0}to{transform:none;opacity:1}}
+  @keyframes qsName{to{max-width:200px}}
+  @keyframes qsWave{to{transform:translate(0,0) rotate(0deg)}}
+  @keyframes qsLift{to{transform:translateY(-6vh) scale(.92)}}
+  @keyframes qsTint{to{color:var(--gold2)}}
+  /* ---------- رأس الدخول بالأمواج ---------- */
+  .awv{position:relative;margin:calc(-1 * var(--cpt,30px)) calc(-1 * var(--cpr,24px)) 22px calc(-1 * var(--cpl,24px));height:clamp(250px,40vh,330px);border-radius:inherit;border-bottom-left-radius:0;border-bottom-right-radius:0;overflow:hidden;text-align:start;
+    background:linear-gradient(170deg,rgba(var(--btnc),.95),rgba(var(--ac),.16));
+    -webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
+  #s-auth > .awv{animation:awDrop .8s cubic-bezier(.2,.9,.25,1) both}
+  .awvs{position:absolute;inset:0;width:100%;height:100%}
+  .awvs path{transform-box:fill-box;transform-origin:50% 0;transition:transform 1s cubic-bezier(.65,0,.25,1)}
+  .awvs .w1{fill:rgba(var(--ac),.16)}
+  .awvs .w2{fill:rgba(var(--ac),.32)}
+  .awvs .w3{fill:url(#awG);opacity:.78}
+  .awvs .w4{fill:rgba(var(--w),.10)}
+  .awv.in .w1{transform:translateY(0) rotate(0)}
+  .awv.in .w2{transform:translateY(0) rotate(0)}
+  .awv.in .w3{transform:translateY(0) rotate(0)}
+  .awv.in .w4{transform:translateY(0) rotate(0)}
+  .awv.up .w1{transform:translateY(-46px) rotate(-7deg) scaleX(1.1)}
+  .awv.up .w2{transform:translateY(-30px) rotate(6deg) scaleX(1.12)}
+  .awv.up .w3{transform:translateY(-14px) rotate(-5deg) scaleX(1.14)}
+  .awv.up .w4{transform:translateY(-2px) rotate(3deg) scaleX(1.16)}
+  #s-auth > .awv .awvs path{animation:awSweep 1.1s cubic-bezier(.2,.9,.25,1) backwards}
+  #s-auth > .awv .w2{animation-delay:.08s} #s-auth > .awv .w3{animation-delay:.16s} #s-auth > .awv .w4{animation-delay:.24s}
+  .awv .back{position:absolute;top:calc(var(--cpt,30px) - 4px);inset-inline-start:calc(var(--cpl,24px) - 4px);z-index:2}
+  .awlogo{position:absolute;top:calc(var(--cpt,30px) + 4px);inset-inline-end:calc(var(--cpr,24px) + 2px);display:flex;align-items:center;gap:8px;color:var(--gold2);z-index:2}
+  .awlogo .qmk{width:26px;height:26px}
+  .awlogo b{font-family:'Montserrat','Tajawal',sans-serif;font-weight:800;letter-spacing:.18em;font-size:15px}
+  .awt{position:absolute;inset-inline:calc(var(--cpl,24px) + 2px);top:calc(var(--cpt,30px) + 62px);z-index:2}
+  .awt h2{margin:0;font-size:32px;font-weight:900;line-height:1.15;color:#fff;text-shadow:0 4px 22px rgba(0,0,0,.45)}
+  .awt p{margin:6px 0 0;font-size:14.5px;color:rgba(255,255,255,.78);text-shadow:0 2px 12px rgba(0,0,0,.4)}
+  .awt.awout{animation:awOut .22s ease-in both}
+  .awt.awin{animation:awIn .45s cubic-bezier(.2,.9,.25,1) both}
+  .aswap{margin:14px 0 0;font-size:14.5px;color:var(--muted)}
+  .aswap .lnkbtn{display:inline;width:auto;margin:0;padding:0;color:var(--gold2);font-weight:800;opacity:1}
+  @keyframes awDrop{from{opacity:0;transform:translateY(-24px)}to{opacity:1;transform:none}}
+  @keyframes awSweep{from{transform:translate(18%,60%) rotate(-12deg)}}
+  @keyframes awOut{to{opacity:0;transform:translateX(-18px)}}
+  @keyframes awIn{from{opacity:0;transform:translateX(22px)}to{opacity:1;transform:none}}
+  html.light .awt h2{color:#fff}
+
   #authBtn,#regNext,#regBtn{border-radius:99px;padding:16px;background:linear-gradient(180deg,var(--pb1),var(--pb2));color:var(--pbt)}
   .regpage{display:flex;flex-direction:column;min-height:min(66vh,540px);text-align:start}
   .regpage .st-title{text-align:start;font-size:26px;margin:4px 0 8px}
@@ -1311,6 +1375,10 @@ apply();})();</script>
 <canvas id="fx"></canvas>
 <div class="cursor-glow" id="cg"></div>
 
+<div id="qsplash" aria-hidden="true">
+  <div class="qsw"><i></i><i></i><i></i><i></i></div>
+  <div class="qsin"><svg viewBox="0 0 48 48" class="qmk" aria-hidden="true"><circle class="qr" cx="24" cy="24" r="17"/><path class="qs" d="M10.5 30c6-2 9-9 14-11s9 1 13-2"/><path class="qt" d="M31 31l8 8"/></svg><b class="qsn">QASI</b></div>
+</div>
 <div class="thfull" id="thFull"></div>
 <div class="tilt" id="tilt">
 <div class="card" id="card">
@@ -1376,7 +1444,18 @@ apply();})();</script>
 
   <!-- تسجيل الدخول / إنشاء حساب بالإيميل -->
   <section id="s-auth" class="screen hidden">
-    <div class="topbar"><button class="back" id="authBack" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><h2 id="authTitle">تسجيل الدخول</h2><span class="sp"></span></div>
+    <div class="awv in" id="awv">
+      <svg class="awvs" viewBox="0 0 400 280" preserveAspectRatio="none" aria-hidden="true">
+        <defs><linearGradient id="awG" x1="0" y1="0" x2="1" y2=".4"><stop offset="0" style="stop-color:var(--gold)"/><stop offset="1" style="stop-color:var(--gold2)"/></linearGradient></defs>
+        <path class="w1" d="M-40 118C90 70 250 190 440 120V320H-40Z"/>
+        <path class="w2" d="M-40 168C110 112 250 236 440 170V320H-40Z"/>
+        <path class="w3" d="M-40 214C130 160 270 270 440 214V320H-40Z"/>
+        <path class="w4" d="M-40 256C140 214 280 300 440 258V320H-40Z"/>
+      </svg>
+      <button class="back" id="authBack" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      <div class="awlogo"><svg viewBox="0 0 48 48" class="qmk" aria-hidden="true"><circle class="qr" cx="24" cy="24" r="17"/><path class="qs" d="M10.5 30c6-2 9-9 14-11s9 1 13-2"/><path class="qt" d="M31 31l8 8"/></svg><b>QASI</b></div>
+      <div class="awt"><h2 id="authTitle">تسجيل الدخول</h2><p id="authSub">سجّل دخولك وكمل من وين وقفت</p></div>
+    </div>
     <input id="authEmail" type="email" placeholder="البريد الإلكتروني" dir="ltr" autocomplete="email" autocapitalize="off">
     <input id="authPass" type="password" placeholder="كلمة المرور" dir="ltr" autocomplete="current-password">
     <button id="authBtn">تسجيل الدخول</button>
@@ -1384,6 +1463,7 @@ apply();})();</script>
     <div class="or"><i></i><span>أو</span><i></i></div>
     <button class="ghost gbtn" id="googleBtn"><svg viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>المتابعة مع Google</span></button>
     <button class="lnkbtn" id="forgotBtn">نسيت كلمة المرور؟</button>
+    <p class="aswap"><span id="authSwapQ">ما عندك حساب؟</span> <button class="lnkbtn" id="authSwap" type="button">أنشئ حساب</button></p>
     <p class="note">بالمتابعة توافق على <a href="terms.html" target="_blank" rel="noopener">الشروط</a> و<a href="privacy.html" target="_blank" rel="noopener">الخصوصية</a>.</p>
   </section>
 
@@ -2382,6 +2462,14 @@ Firebase رفض الحذف: انشر القواعد الجديدة rules23|Fireb
 ما قدرت أوصل لجوال صاحبك. جرّبوا على واي فاي، أو اختر الحلقة من ملفاتك|Couldn't connect to your friend's phone. Try on Wi-Fi, or pick the episode from your files|No se pudo conectar. Probad con Wi-Fi o elige el episodio de tus archivos|Connexion impossible. Essayez en Wi-Fi ou choisis l'épisode dans tes fichiers|无法连接。请尝试 Wi-Fi，或从文件中选择这一集|नहीं जुड़ सका। Wi-Fi आज़माएँ या अपनी फ़ाइलों से एपिसोड चुनें|Não foi possível conectar. Tentem no Wi-Fi ou escolha o episódio nos seus arquivos|Не удалось подключиться. Попробуйте Wi-Fi или выберите серию из файлов
 انقطع الإرسال. اطلب من صاحبك يرسل مرة ثانية، أو اختر الحلقة من ملفاتك|Sending was interrupted. Ask your friend to send again, or pick the episode from your files|Se interrumpió. Pide a tu amigo que lo envíe otra vez o elige el episodio de tus archivos|Interrompu. Demande à ton ami de renvoyer, ou choisis l'épisode dans tes fichiers|中断了。请好友重新发送，或从文件中选择|रुक गया। दोस्त से फिर भेजने को कहें या अपनी फ़ाइलों से चुनें|Interrompido. Peça ao seu amigo para reenviar ou escolha nos seus arquivos|Прервано. Попросите друга отправить снова или выберите серию из файлов
 ما قدرت أبدأ الاستلام|Couldn't start receiving|No se pudo empezar a recibir|Impossible de démarrer la réception|无法开始接收|पाना शुरू नहीं हो सका|Não foi possível iniciar o recebimento|Не удалось начать получение
+أهلاً بعودتك|Welcome back|Bienvenido de nuevo|Bon retour|欢迎回来|वापसी पर स्वागत है|Bem-vindo de volta|С возвращением
+سجّل دخولك وكمل من وين وقفت|Sign in and pick up where you left off|Inicia sesión y sigue donde lo dejaste|Connecte-toi et reprends là où tu t'étais arrêté|登录后从上次的地方继续|साइन इन करें और वहीं से जारी रखें|Entre e continue de onde parou|Войдите и продолжайте с того же места
+أنشئ حساب جديد|Create a new account|Crea una cuenta nueva|Crée un nouveau compte|创建新账户|नया खाता बनाएँ|Crie uma nova conta|Создайте новый аккаунт
+دقيقة وحدة وتكون معنا|One minute and you're in|Un minuto y estás dentro|Une minute et tu es des nôtres|一分钟就好|बस एक मिनट और आप हमारे साथ|Um minuto e você está dentro|Минута, и вы с нами
+ما عندك حساب؟|Don't have an account?|¿No tienes cuenta?|Pas de compte ?|还没有账户？|खाता नहीं है?|Não tem conta?|Нет аккаунта?
+عندك حساب؟|Already have an account?|¿Ya tienes cuenta?|Déjà un compte ?|已有账户？|पहले से खाता है?|Já tem conta?|Уже есть аккаунт?
+أنشئ حساب|Sign up|Regístrate|Inscris-toi|注册|साइन अप|Cadastre-se|Зарегистрироваться
+سجّل دخول|Log in|Inicia sesión|Connexion|登录|लॉग इन|Entrar|Войти
 `;
   var D = {}, PRE = {};
   ORDER.forEach(function(l){ D[l] = {}; PRE[l] = []; });
@@ -2804,10 +2892,23 @@ const ago = t => { const s = (Date.now() - t)/1000; if(!t || s < 60) return 'ه�
 function offAll(){ mailOk = sentOk = clipsOk = songsOk = false; try{ wInvOff && wInvOff(); }catch(_){} wInvOff = null; try{ wClose(true); }catch(_){} try{ Object.values(dmVOff).forEach(f => f()); }catch(_){} for(const k in dmVOff) delete dmVOff[k]; for(const k in dmV) delete dmV[k]; for(const k in dmImg) delete dmImg[k]; [badgesOff, storiesOff, seenOff, inboxOff, sentOff, prefsOff, chatLastOff, notifOff, songsOff, postsOff, likesOff, reactsOff, clipsOff, blocksOff, followOff, chatOff, saveOff, ...cmtOffs].forEach(f => { try{ f && f(); }catch(e){} }); badgesOff = storiesOff = seenOff = inboxOff = sentOff = prefsOff = chatLastOff = notifOff = songsOff = postsOff = likesOff = reactsOff = clipsOff = blocksOff = followOff = chatOff = saveOff = null; blockSet = {}; badgeData = {}; mailData = {}; sentData = {}; prefsData = {}; chatLast = null; notifData = {}; reactsData = {}; notifReady = false; peerNow = null; followSet = {}; saveSet = {}; savedPosts = {}; likesReady = false; rescoreNow = true; trendScore = {}; cmtOffs.clear(); homeMode = 'trend'; resetState(); }
 
 let authMode = 'in';
+function setAuthMode(mode, anim){
+  authMode = mode; const up = mode === 'up', wv = $('awv'), tt = wv.querySelector('.awt');
+  const apply = () => {
+    $('authTitle').textContent = Q.t(up ? 'أنشئ حساب جديد' : 'أهلاً بعودتك');
+    $('authSub').textContent = Q.t(up ? 'دقيقة وحدة وتكون معنا' : 'سجّل دخولك وكمل من وين وقفت');
+    $('authSwapQ').textContent = Q.t(up ? 'عندك حساب؟' : 'ما عندك حساب؟');
+    $('authSwap').textContent = Q.t(up ? 'سجّل دخول' : 'أنشئ حساب');
+  };
+  wv.classList.toggle('up', up); wv.classList.toggle('in', !up);
+  if(anim && !reduce){ tt.classList.remove('awin'); tt.classList.add('awout'); setTimeout(() => { apply(); tt.classList.remove('awout'); void tt.offsetWidth; tt.classList.add('awin'); }, 220); }
+  else apply();
+}
 function openAuth(mode){
-  authMode = mode;
+  setAuthMode(mode, false);
+  try{ const cs = getComputedStyle($('card')); const w = $('awv'); w.style.setProperty('--cpt', cs.paddingTop); w.style.setProperty('--cpl', cs.paddingLeft); w.style.setProperty('--cpr', cs.paddingRight); }catch(_){}
   const t = mode === 'up' ? 'إنشاء حساب' : 'تسجيل الدخول';
-  $('authTitle').textContent = t; $('authBtn').textContent = t;
+  $('authBtn').textContent = t;
   $('forgotBtn').classList.toggle('hidden', mode === 'up');
   $('authPass').autocomplete = mode === 'up' ? 'new-password' : 'current-password';
   $('authPass').placeholder = mode === 'up' ? 'كلمة المرور (6 أحرف على الأقل)' : 'كلمة المرور';
@@ -2816,6 +2917,22 @@ function openAuth(mode){
 $('loginBtn').onclick = () => openAuth('up');
 $('loginBtn2').onclick = () => openAuth('in');
 $('authBack').onclick = () => show('s-login');
+$('authSwap').onclick = () => {
+  const up = authMode !== 'up'; setAuthMode(up ? 'up' : 'in', true);
+  $('authBtn').textContent = up ? 'إنشاء حساب' : 'تسجيل الدخول';
+  $('forgotBtn').classList.toggle('hidden', up);
+  $('authPass').autocomplete = up ? 'new-password' : 'current-password';
+  $('authPass').placeholder = up ? 'كلمة المرور (6 أحرف على الأقل)' : 'كلمة المرور';
+  $('authErr').textContent = ''; $('authErr').classList.remove('ok');
+};
+/* شاشة البداية */
+(function(){
+  const sp = $('qsplash'); if(!sp) return;
+  let gone = false; const end = () => { if(gone) return; gone = true; sp.classList.add('out'); setTimeout(() => sp.remove(), 450); };
+  if(reduce){ sp.classList.add('rm'); setTimeout(end, 500); }
+  else setTimeout(end, 2350);
+  sp.addEventListener('click', end);
+})();
 const authMsg = e => ({
   'auth/invalid-email':'البريد غير صحيح', 'auth/missing-email':'اكتب بريدك', 'auth/missing-password':'اكتب كلمة المرور',
   'auth/weak-password':'كلمة المرور ضعيفة (6 أحرف على الأقل)', 'auth/email-already-in-use':'هاد الإيميل مسجّل من قبل، سجّل دخول',
